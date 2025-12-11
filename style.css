@@ -31,7 +31,7 @@ header {
 
 .box {
     display: flex;
-    border: 3px solid;
+    /*border: 3px solid;*/
     background-color: #af8da8;
     font-weight: bold;
     justify-content: center
@@ -147,8 +147,8 @@ h2, h3 {
 }
 
 .element{
-    background-color: #d1f0b4;
-    border: 1px solid #3b2675;
+    /*background-color: #d1f0b4;
+    border: 1px solid #3b2675;*/
     height: 100px;
     width: 100px;
     margin: 1%;
@@ -210,7 +210,7 @@ body{
 
 .element-grid{
     background-color: aqua;
-    border: 2px solid #3b2675;;
+    /*border: 2px solid #3b2675;*/
     height: 100px;
     margin: 2%;
 }
