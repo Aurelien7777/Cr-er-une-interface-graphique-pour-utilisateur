@@ -33,8 +33,8 @@ async function findBestMovie() {
       nbVotes = votes
       theBestMovie = bestMovies[i]
     }
-    console.log("Meilleur film trouvé :", theBestMovie.title)
-    console.log("Note du film : ", theBestMovie.imdb_score)
+    //console.log("Meilleur film trouvé :", theBestMovie.title)
+    //console.log("Note du film : ", theBestMovie.imdb_score)
   }
   // Meilleur film
   return theBestMovie
@@ -69,8 +69,7 @@ setImageBestMovie()
 //Modification du titre du meilleur film dans le fichier HTML
 async function setTitleBestMovie() {
   // Récupération du titre du film dans le HTML
-  let titleDivBestMovie = document.querySelector(".best_movie p")
-
+  let titleDivBestMovie = document.querySelector(".name-film")
   // Récupération du film dans l'API
   let bestMovie = await findBestMovie() 
   // Modification du nom du film dans le HTML
@@ -105,7 +104,8 @@ setResumeBestMovie()
 
 // PARTIE DES AUTRES MEILLEURS FILMS
 
-// Ajout des meilleurs films dans le HTML 
+
+// Ajout des films les mieux notés dans le HTML 
 async function setOtherBestMovies() {
   // Récupération des meilleurs films dans le HTML
   let divBestImdbMovies = document.querySelector(".best-imdb-movies ol")
@@ -115,10 +115,19 @@ async function setOtherBestMovies() {
   // Récupération de la liste des meilleurs film
   let bestMovies = await getBestMovies()
   //console.log("MEILLEURS FILMS : ", bestMovies)
-  for (let i = 0; i < divBestImdbMovies.children.length + 1; i++){
+
+  for (let i = 0; i < divBestImdbMovies.children.length; i++){
     //console.log(divBestImdbMovies.children[i])
     //console.log("Récupération des meilleurs films : ",bestMovies[i])
-    divBestImdbMovies.children[i].innerText = bestMovies[i].title
+    //divBestImdbMovies.children[i].innerText = bestMovies[i].title
+
+    //Création d'une balise "img"
+    let baliseImageMovie = document.createElement("img");
+    baliseImageMovie.classList.add("element");
+    //Ajout de la balise dans dans la "li"
+    divBestImdbMovies.children[i].appendChild(baliseImageMovie)
+    baliseImageMovie.src = bestMovies[i].image_url
+
   }
 }
 
@@ -128,30 +137,7 @@ setOtherBestMovies()
 
 
 
-// PARTIE DES AUTRES GENRES
-
-/* RECUPERATION DU GENRE ACTION
-async function fetchGenderAction() {
-  let allMovieGenderAction = []
-  let urlAction = "http://localhost:8000/api/v1/titles/?genre=action"
-
-  /* Boucle pour accéder aux données 
-  de toutes les pages de la catégories actions 
-  while (urlAction !== null) {
-    const reponseAction = await fetch(urlAction)
-    const dataAction = await reponseAction.json()
-
-    // Stockage des films de la page courante
-    allMovieGenderAction.push(dataAction.results)
-
-    // Passage à la page suivante
-    urlAction = dataAction.next
-  }
-  return allMovieGenderAction
-}
-
-fetchGenderAction()
-**/
+// PARTIE DES GENRES CHOISIS POUR ETRE AFFICHE
 
 
 // Récupérer les meilleurs films d'action
@@ -179,10 +165,10 @@ async function classBestMovieAction(genre) {
     }
   }
 
-  console.log("Meilleur film du genre action:", bestMovie.title)
+  /*console.log("Meilleur film du genre action:", bestMovie.title)
   console.log("Score IMDB :", bestScore)
   console.log("Nombre de vote : ",bestMovie.votes )
-  console.log("Lien IMDB :", bestMovie.imdb_url)
+  console.log("Lien IMDB :", bestMovie.imdb_url)*/
 }
 
 classBestMovieAction()
@@ -207,19 +193,7 @@ async function setGenderInMyFile() {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// RECUPERATION DE TOUS LES GENRES
 async function fetchAllGender() {
   const url = "http://localhost:8000/api/v1/genres/"
   const response = await fetch(url)
@@ -231,8 +205,6 @@ async function fetchAllGender() {
     console.log(i.results)
   }
 }
-
-fetchAllGender()
 
 
 
