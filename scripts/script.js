@@ -15,7 +15,7 @@ async function getBestMovies() {
 
 //FONCTION QUI EXTRAIT LE MEILLEUR FILM
 async function findBestMovie() {
-  let theBestMovie = "" 
+  let theBestMovie = null 
   let imdbBestMovie = 0
   let nbVotes = 0
 
@@ -24,21 +24,17 @@ async function findBestMovie() {
 
   // Boucle sur les meilleurs films
   for(let i = 0; i < bestMovies.length; i++) {
-    /*console.log("Nom du film : ",bestMovies[i].title,
-      "Note du film : ",bestMovies[i].imdb_score,
-      "Nombre de votes : ", bestMovies[i].votes)*/
+    const score = Number(bestMovies[i].imdb_score)
+    const votes = bestMovies[i].votes
 
     // Comparaison des scores et nombres de votes des films
-    if (
-      bestMovies[i].imdb_score > imdbBestMovie ||
-      bestMovies[i].imdb_score === imdbBestMovie && bestMovies[i].votes > nbVotes) 
-      {
-      imdbBestMovie = bestMovies[i].imdb_score
-      nbVotes = bestMovies[i].votes 
+    if (score > imdbBestMovie || (score === imdbBestMovie && votes > nbVotes)) {
+      imdbBestMovie = score
+      nbVotes = votes
       theBestMovie = bestMovies[i]
-      //console.log("IN LOOP BEST MOVIE :", theBestMovie.title)
     }
-    //console.log("Meilleur film trouvé :", theBestMovie)
+    console.log("Meilleur film trouvé :", theBestMovie.title)
+    console.log("Note du film : ", theBestMovie.imdb_score)
   }
   // Meilleur film
   return theBestMovie
@@ -52,13 +48,17 @@ async function findBestMovie() {
 //Affichage de l'image du meilleur film
 async function setImageBestMovie() {
   let leMeilleurFilm = await findBestMovie() 
+
   // Récupération de l'URL du meilleur film
-  urlBestMovie = leMeilleurFilm.url
+  let urlBestMovie = leMeilleurFilm.url
+
   // Connexion à l'URL du meilleur film
   let requestUrl = await fetch(urlBestMovie)
   let responseUrl = await requestUrl.json()
+
   // Sélection de l'image dans le HTML
   let imageDivBestMovie = document.querySelector(".best_movie img")
+
   //Modification de l'URL de l'image dans le HTML
   imageDivBestMovie.src = responseUrl.image_url
   imageDivBestMovie.alt = `Image du film ${leMeilleurFilm.title}`
@@ -128,16 +128,80 @@ setOtherBestMovies()
 
 
 
-// PARTIE DES GENRES
+// PARTIE DES AUTRES GENRES
 
-async function fetchGenderMovie() {
-  let response = await fetch("http://localhost:8000/api/v1/genres/")
-  let responseGender = await response.json()
-  console.log("REPONSE POUR GENRE : ",responseGender)
-  for (let i = 0; i < dataGender.length; i++) {
-    console.log("AFFICHAGE DES GENRES : ",dataGender)
+/* RECUPERATION DU GENRE ACTION
+async function fetchGenderAction() {
+  let allMovieGenderAction = []
+  let urlAction = "http://localhost:8000/api/v1/titles/?genre=action"
+
+  /* Boucle pour accéder aux données 
+  de toutes les pages de la catégories actions 
+  while (urlAction !== null) {
+    const reponseAction = await fetch(urlAction)
+    const dataAction = await reponseAction.json()
+
+    // Stockage des films de la page courante
+    allMovieGenderAction.push(dataAction.results)
+
+    // Passage à la page suivante
+    urlAction = dataAction.next
   }
-  return dataGender
+  return allMovieGenderAction
+}
+
+fetchGenderAction()
+**/
+
+
+// Récupérer les meilleurs films d'action
+async function classBestMovieAction(genre) {
+  genre = "ACTION"
+  let urlBestMovieAction = `http://localhost:8000/api/v1/titles/?genre=${genre}&imdb_score_min=9`
+  const requestBestAction = await fetch(urlBestMovieAction)
+  const dataBestAction = await requestBestAction.json()
+
+  // Initialisation de variable
+  let bestMovie = null
+  let bestScore = 0
+
+  for (let i = 0; i < dataBestAction.results.length; i++) {
+    // Récupération du film
+    let movie = dataBestAction.results[i]
+
+    // conversion string to number
+    let score = Number(movie.imdb_score)
+
+    // MAJ des variable
+    if (score > bestScore) {
+      bestScore = score
+      bestMovie = movie
+    }
+  }
+
+  console.log("Meilleur film du genre action:", bestMovie.title)
+  console.log("Score IMDB :", bestScore)
+  console.log("Nombre de vote : ",bestMovie.votes )
+  console.log("Lien IMDB :", bestMovie.imdb_url)
+}
+
+classBestMovieAction()
+
+
+
+
+
+
+async function setGenderInMyFile() {
+  //allGender = await displayResultGender()
+
+  // Récupération de la partie contenant les autres genres
+  containeurOtherMovies = document.querySelectorAll(".container-other-movies li")
+
+  for(let i = 0; i < containeurOtherMovies.length; i++){
+    console.log(containeurOtherMovies[i])
+    //containeurOtherMovies[i].innerText = allGender[i]
+  }
 }
 
 
@@ -156,9 +220,19 @@ async function fetchGenderMovie() {
 
 
 
+async function fetchAllGender() {
+  const url = "http://localhost:8000/api/v1/genres/"
+  const response = await fetch(url)
+  const responseJson = await response.json()
 
+  console.log(responseJson)
 
+  for(let i in responseJson) {
+    console.log(i.results)
+  }
+}
 
+fetchAllGender()
 
 
 
