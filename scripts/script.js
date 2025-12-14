@@ -1,53 +1,21 @@
-//RECUPERATION DES MEILLEURS FILMS
-// Fonction extrayant les meilleurs films
-async function getBestMovies() {
-  const maCollectionDeFilms = [] // Création d'une liste pour stocke les films
-  const reponse = await fetch("http://localhost:8000/api/v1/titles/?imdb_score_min=9.3&imdb_score_max=10");
+
+// Fonction extrayant le meilleur film
+async function getBestMovie() {
+  const reponse = await fetch("http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=1");
   const data = await reponse.json();
 
-  for (let i = 0; i < data.results.length; i++) {
-    maCollectionDeFilms.push(data.results[i]) // Ajout des films dans la liste
-  }
-  // Retour de ma liste afin de pouvoir l'exploiter ailleurs dans le code
-  return maCollectionDeFilms
+  // Retour des datas du meilleur film
+  return data.results[0]
 }
 
-
-//FONCTION QUI EXTRAIT LE MEILLEUR FILM
-async function findBestMovie() {
-  let theBestMovie = null 
-  let imdbBestMovie = 0
-  let nbVotes = 0
-
-  // Récupération de la liste des meilleurs film
-  let bestMovies = await getBestMovies()  
-
-  // Boucle sur les meilleurs films
-  for(let i = 0; i < bestMovies.length; i++) {
-    const score = Number(bestMovies[i].imdb_score)
-    const votes = bestMovies[i].votes
-
-    // Comparaison des scores et nombres de votes des films
-    if (score > imdbBestMovie || (score === imdbBestMovie && votes > nbVotes)) {
-      imdbBestMovie = score
-      nbVotes = votes
-      theBestMovie = bestMovies[i]
-    }
-    //console.log("Meilleur film trouvé :", theBestMovie.title)
-    //console.log("Note du film : ", theBestMovie.imdb_score)
-  }
-  // Meilleur film
-  return theBestMovie
-}
-
-
+getBestMovie()
 
 
 // RECUPERATION DES DATAS DU MEILLEUR FILM
 
 //Affichage de l'image du meilleur film
 async function setImageBestMovie() {
-  let leMeilleurFilm = await findBestMovie() 
+  let leMeilleurFilm = await getBestMovie() 
 
   // Récupération de l'URL du meilleur film
   let urlBestMovie = leMeilleurFilm.url
@@ -71,7 +39,7 @@ async function setTitleBestMovie() {
   // Récupération du titre du film dans le HTML
   let titleDivBestMovie = document.querySelector(".name-film")
   // Récupération du film dans l'API
-  let bestMovie = await findBestMovie() 
+  let bestMovie = await getBestMovie()
   // Modification du nom du film dans le HTML
   titleDivBestMovie.innerText = bestMovie.title
 }
@@ -81,7 +49,7 @@ setTitleBestMovie()
 // Récupération du résumé du meilleur film
 async function setResumeBestMovie() {
   // Récupération du meilleur film
-  let leMeilleurFilm = await findBestMovie() 
+  let leMeilleurFilm = await getBestMovie()
   // Récupération de l'URL du meilleur film
   urlBestMovie = leMeilleurFilm.url
   // Connexion à l'URL du meilleur film
@@ -91,8 +59,6 @@ async function setResumeBestMovie() {
   let resumeDivBestMovie = document.querySelector(".box.resume-movie")
   //Modification du resumé dans le HTML
   resumeDivBestMovie.innerText = responseUrl.long_description
-  
-  
 }
 
 setResumeBestMovie()
@@ -199,7 +165,7 @@ async function fetchAllGender() {
   const response = await fetch(url)
   const responseJson = await response.json()
 
-  console.log(responseJson)
+  console.log("REPONSE A LA REQUETE",responseJson)
 
   for(let i in responseJson) {
     console.log(i.results)
