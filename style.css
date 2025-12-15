@@ -74,58 +74,15 @@ header {
 }
 
 
-
-
 .best_movie {
     border: 5px solid #b4bef0;
     border-radius: 10px;
 }
 
-/*
-.name-best-film{ 
-    background-color: #af8da8;
-    font-family: "Manrope", sans-serif;
-    font-weight: bold;
-    font-size: large;
-}
-
-.resume-movie{
-    background-color: rgb(93, 116, 81);
-    font-family: "Manrope", sans-serif;
-    font-weight: bold;
-    padding: 8%;
-}
-
-.the-movie{
-    display: grid;
-    grid-template-columns: 40% 60%;
-    width: auto;
-    background-color: aliceblue;
-}
-
-.element_best_movie{
-    display: grid;
-    grid-template-columns: 50% 25% 25% ;
-    width: 80%;
-    padding: 10px;
-    gap: 3%;
-}
-
-
-.detail-best-movie {
-    background-color: #b4bef0;
-    font-family: "Manrope", sans-serif;
-    font-weight: bold;
-    border: 1px solid #3b2675;
-    border-radius: 5px;
-    width: 50%;
-    text-align: center;
-} 
-*/ 
 
 
 
-/* SECTION MEILLEUR CATEGORIE */
+/* SECTION MEILLEURE CATEGORIE */
 
 h2, h3 { 
     font-weight: bold;
@@ -159,6 +116,11 @@ h2, h3 {
     object-fit: cover; /* évite que l'image soit déformée */
     display: block;
 }
+
+.best-action-movies{
+
+}
+
 
 
 
@@ -205,7 +167,9 @@ body{
 }
 
 
+.other-movies{
 
+}
 
 
 /* SECTION AUTRES FILMS */
