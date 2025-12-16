@@ -167,9 +167,33 @@ body{
 }
 
 
-.other-movies{
+.other-movies li{
+    border: 1px solid;
+    border-radius: 30px;
+    background-color: #b4bef0;
+    height: 25px;
+    width: 150px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.other-movies li a{
+    display: block;
+    height: 100%;
+    line-height: 25px;
+}
+
+.other-movies li.expanded{
+height: 80px;
+width: 250px;      /* optionnel */
 
 }
+
+.other-movies li.expanded a{
+line-height: 80px;
+margin-bottom: 100px;
+}
+
 
 
 /* SECTION AUTRES FILMS */

@@ -116,7 +116,7 @@ async function classBestMovieAction() {
 
   let i = 0
 
-  for (li of divBestActionMovies.children){
+  for (let li of divBestActionMovies.children){
     let baliseImg = document.createElement("img")
     baliseImg.classList.add("element")
 
@@ -124,6 +124,7 @@ async function classBestMovieAction() {
     baliseImg.src = dataBestAction.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImg)
+    i++
   }
 }
 classBestMovieAction()
@@ -136,19 +137,18 @@ async function classBestMovieWar() {
   const dataBestWar = await requestBestWar.json()
 
   let divBestWarMovies = document.querySelector(".war ul")
-  console.log("Affichage du 'conteneur' : ",divBestWarMovies)
 
   let i = 0
 
-  for (li of divBestWarMovies.children){
+  for (let li of divBestWarMovies.children){
     let baliseImg = document.createElement("img")
     baliseImg.classList.add("element")
-    console.log("Affichage des 'li' : ",li)
 
     //Ajout de l'url de l'API à l'image
     baliseImg.src = dataBestWar.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImg)
+    i++
   }
 }
 classBestMovieWar()
@@ -161,19 +161,18 @@ async function classBestMovieBiography() {
   const data = await request.json()
 
   let divBiography= document.querySelector(".Biography ul")
-  console.log("Affichage du 'conteneur' : ",divBiography)
 
   let i = 0
 
-  for (li of divBiography.children){
+  for (let li of divBiography.children){
     let baliseImg = document.createElement("img")
     baliseImg.classList.add("element")
-    console.log("Affichage des 'li' : ",li)
 
     //Ajout de l'url de l'API à l'image
     baliseImg.src = data.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImg)
+    i++
   }
 }
 classBestMovieBiography()
@@ -186,26 +185,45 @@ classBestMovieBiography()
 // RECUPERATION DE TOUS LES GENRES
 async function fetchAllGender() {
   // Récupération de tous les "li" 
-  const otherMovies = document.querySelectorAll(".other-movies li")
+  const otherLinks = document.querySelectorAll(".other-movies li a")
 
   //Initialisation de "i" servant à itérer sur les différent "li"
   let i = 0
 
   for (let page = 1; page <= 5; page++) {
+    // Boucle parcourant les 5 pages
     const url = `http://localhost:8000/api/v1/genres/?page=${page}`
     const response = await fetch(url)
     const data = await response.json()
 
+    //
     for (let j = 0; j < data.results.length; j++) {
-      if (i >= otherMovies.length) return
+      if (i >= otherLinks.length) return
       //Ecriture des datas récupérés dans les "li"
-      otherMovies[i].innerText = data.results[j].name
+      otherLinks[i].textContent = data.results[j].name
+      otherLinks[i].href = "#"
+
+      otherLinks[i].addEventListener("click", (event) => {
+        event.preventDefault()
+      
+        // referme tous les autres
+        for (let li of document.querySelectorAll(".other-movies li")) {
+          li.classList.remove("expanded")
+        }
+      
+        // ouvre celui cliqué
+        otherLinks[i].parentElement.classList.add("expanded")
+      })
+      
+
+      //Ajout d'une balise A
+      console.log("Affichage du 'a' : ",otherLinks[i])
       i++
     }
   }
 }
 
-fetchAllGender();
+fetchAllGender()
 
 
 
