@@ -167,6 +167,32 @@ body{
 }
 
 
+
+
+
+
+/* SECTION FORMULAIRE */
+
+.formulaire{
+    font-family:"Manrope", sans-serif;
+}
+
+
+
+
+/* SECTION AUTRES FILMS */
+.container-other-movies {
+    display: grid;
+    grid-template-columns: 150px 150px;
+}
+
+.element-grid{
+    background-color: aqua;
+    /*border: 2px solid #3b2675;*/
+    height: 100px;
+    margin: 2%;
+}
+
 .other-movies li{
     border: 1px solid;
     border-radius: 30px;
@@ -192,21 +218,6 @@ width: 250px;      /* optionnel */
 .other-movies li.expanded a{
 line-height: 80px;
 margin-bottom: 100px;
-}
-
-
-
-/* SECTION AUTRES FILMS */
-.container-other-movies {
-    display: grid;
-    grid-template-columns: 150px 150px;
-}
-
-.element-grid{
-    background-color: aqua;
-    /*border: 2px solid #3b2675;*/
-    height: 100px;
-    margin: 2%;
 }
 
 
