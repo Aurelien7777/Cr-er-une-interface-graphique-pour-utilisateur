@@ -178,9 +178,36 @@ async function classBestMovieBiography() {
 classBestMovieBiography()
 
 
+// Récupérer les meilleurs films fonction générique
+async function classBestMovieAllGender(genre) {
+
+  let url = `http://localhost:8000/api/v1/titles/?genre=${genre}&sort_by=-imdb_score&page_size=6`
+  const request = await fetch(url)
+  const data = await request.json()
+
+  // Récupération de mon formulaire
+  let selectElement = document.getElementById("genre")
+
+  let i = 0
+
+  for (let result of data.results.length){
+    //Création d'une balise "img"
+    let baliseImg = document.createElement("img")
+    baliseImg.classList.add("element")
+
+    //Ajout de l'url de l'API à l'image
+    baliseImg.src = data.results[i].image_url
+    //Ajout de la balise "img" à "option"
+    option.appendChild(baliseImg)
+    i++
+  }
+}
 
 
-// PARTIE DES AUTRES GENRES
+
+
+
+// PARTIE DES AUTRES GENRES AFFICHE EN LISTE
 
 // RECUPERATION DE TOUS LES GENRES
 async function fetchAllGender() {
@@ -205,19 +232,7 @@ async function fetchAllGender() {
 
       otherLinks[i].addEventListener("click", (event) => {
         event.preventDefault()
-      
-        // referme tous les autres
-        for (let li of document.querySelectorAll(".other-movies li")) {
-          li.classList.remove("expanded")
-        }
-      
-        // ouvre celui cliqué
-        otherLinks[i].parentElement.classList.add("expanded")
       })
-      
-
-      //Ajout d'une balise A
-      console.log("Affichage du 'a' : ",otherLinks[i])
       i++
     }
   }
@@ -227,4 +242,39 @@ fetchAllGender()
 
 
 
+// PARTIE DES AUTRES GENRES EN MENU DEROULANT
+async function selectAllGender() {
+  // Récupération de la balise "select"
+  let selectElement = document.getElementById("genre")
+
+  //Initialisation de "i" servant à itérer sur les différent "li"
+  let i = 0
+
+  // Boucle parcourant les 5 pages des genres
+  for (let page = 1; page <= 5; page++) {
+    const url = `http://localhost:8000/api/v1/genres/?page=${page}`
+    const response = await fetch(url)
+    const data = await response.json()
+
+    //Boucle pour écrire les données
+    for (let j = 0; j < data.results.length; j++) {
+      if (i >= selectElement.length) return
+
+      //Ajout du genre récupéré dans la balise "option"
+      selectElement[i].value = data.results[j].name
+      selectElement[i].textContent = data.results[j].name
+      i++
+    }
+  }
+  // Ajout de "addEventListener" dans la balise "option"
+  selectElement.addEventListener("change", () => {
+    const genreChoisi = selectElement.value
+    console.log("Affichage du genre cliqué : ", genreChoisi)
+
+    // Affichage des
+    classBestMovieAllGender(genreChoisi)
+  })
+}
+
+selectAllGender()
 
