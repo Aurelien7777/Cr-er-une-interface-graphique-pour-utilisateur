@@ -87,8 +87,10 @@ async function selectOtherBestMovies(){
     
     //Création d'une balise "img" et ajout dans le "li"
     let baliseImageMovie = document.createElement("img")
-    //Ajout de la classe CSS "element" à l'image
-    baliseImageMovie.classList.add("element")
+    //Créatjkn d'une balise "img"
+    baliseImageMovie.classList.add("img-fluid", "rounded")
+    //baliseImageMovie.classList.add("w-100")
+
 
     //Ajout de l'url de l'API à l'image
     baliseImageMovie.src = otherBestMovies.results[i].image_url
@@ -117,8 +119,10 @@ async function classBestMovieAction() {
   let i = 0
 
   for (let li of divBestActionMovies.children){
+    //Créatjkn d'une balise "img"
     let baliseImg = document.createElement("img")
-    baliseImg.classList.add("element")
+    // Ajout de la classe BOOSTRAP à l'image
+    baliseImg.classList.add("img-fluid", "rounded")
 
     //Ajout de l'url de l'API à l'image
     baliseImg.src = dataBestAction.results[i].image_url
@@ -141,8 +145,10 @@ async function classBestMovieWar() {
   let i = 0
 
   for (let li of divBestWarMovies.children){
+    //Créatjkn d'une balise "img"
     let baliseImg = document.createElement("img")
-    baliseImg.classList.add("element")
+    // Ajout de la classe BOOSTRAP à l'image
+    baliseImg.classList.add("img-fluid", "rounded")
 
     //Ajout de l'url de l'API à l'image
     baliseImg.src = dataBestWar.results[i].image_url
@@ -153,33 +159,8 @@ async function classBestMovieWar() {
 }
 classBestMovieWar()
 
-// Récupérer les meilleurs films biographique
-async function classBestMovieBiography() {
 
-  let url = "http://localhost:8000/api/v1/titles/?genre=biography&sort_by=-imdb_score&page_size=6"
-  const request = await fetch(url)
-  const data = await request.json()
-
-  let divBiography= document.querySelector(".Biography ul")
-
-  let i = 0
-
-  for (let li of divBiography.children){
-    let baliseImg = document.createElement("img")
-    baliseImg.classList.add("element")
-
-    //Ajout de l'url de l'API à l'image
-    baliseImg.src = data.results[i].image_url
-    //Ajout de la balise "img" à la "li"
-    li.appendChild(baliseImg)
-    i++
-  }
-}
-classBestMovieBiography()
-
-
-
-// 
+// PARTIE DES AUTRES GENRES 
 async function classBestMovieAllGender(genre) {
   const url = `http://localhost:8000/api/v1/titles/?genre=${genre}&sort_by=-imdb_score&page_size=6`
   const request = await fetch(url)

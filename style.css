@@ -111,7 +111,7 @@ h2, h3 {
     /*background-color: #d1f0b4;
     border: 1px solid #3b2675;*/
     height: 220px;
-    width: 150px;
+    width: auto;
     margin: 1%;
     object-fit: cover; /* évite que l'image soit déformée */
     display: block;
