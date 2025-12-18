@@ -178,67 +178,44 @@ async function classBestMovieBiography() {
 classBestMovieBiography()
 
 
-// Récupérer les meilleurs films fonction générique
-async function classBestMovieAllGender(genre) {
 
-  let url = `http://localhost:8000/api/v1/titles/?genre=${genre}&sort_by=-imdb_score&page_size=6`
+// 
+async function classBestMovieAllGender(genre) {
+  const url = `http://localhost:8000/api/v1/titles/?genre=${genre}&sort_by=-imdb_score&page_size=6`
   const request = await fetch(url)
   const data = await request.json()
 
-  // Récupération de mon formulaire
-  let selectElement = document.getElementById("genre")
+  // Récupération du conteneur d'affichage
+  const container = document.querySelector(".all-gender")
+  console.log("Affichage de l'UL : ",container)
+  container.innerHTML = "" // reset
 
-  let i = 0
+  // Création de la ul
+  const ul = document.createElement("ul")
+  ul.classList.add("conteneur")
 
-  for (let result of data.results.length){
-    //Création d'une balise "img"
-    let baliseImg = document.createElement("img")
-    baliseImg.classList.add("element")
+  // Boucle de création des 6 li + img
+  for (let i = 0; i < data.results.length && i < 6; i++) {
+    // Création des "li"
+    const li = document.createElement("li")
+    li.classList.add("box")
+    
 
-    //Ajout de l'url de l'API à l'image
-    baliseImg.src = data.results[i].image_url
-    //Ajout de la balise "img" à "option"
-    option.appendChild(baliseImg)
-    i++
+    // Création des images avec leurs attributs
+    const img = document.createElement("img")
+    img.src = data.results[i].image_url;
+    img.alt = `Affiche du film ${data.results[i].title}`
+    img.classList.add("element")
+    //Ajout des images dans les "li" et des "li" dans "ul"
+    li.appendChild(img)
+    ul.appendChild(li)
   }
+
+  // Ajout de l'ul dans le conteneur
+  container.appendChild(ul)
 }
 
-
-
-
-
-// PARTIE DES AUTRES GENRES AFFICHE EN LISTE
-
-// RECUPERATION DE TOUS LES GENRES
-async function fetchAllGender() {
-  // Récupération de tous les "li" 
-  const otherLinks = document.querySelectorAll(".other-movies li a")
-
-  //Initialisation de "i" servant à itérer sur les différent "li"
-  let i = 0
-
-  for (let page = 1; page <= 5; page++) {
-    // Boucle parcourant les 5 pages
-    const url = `http://localhost:8000/api/v1/genres/?page=${page}`
-    const response = await fetch(url)
-    const data = await response.json()
-
-    //
-    for (let j = 0; j < data.results.length; j++) {
-      if (i >= otherLinks.length) return
-      //Ecriture des datas récupérés dans les "li"
-      otherLinks[i].textContent = data.results[j].name
-      otherLinks[i].href = "#"
-
-      otherLinks[i].addEventListener("click", (event) => {
-        event.preventDefault()
-      })
-      i++
-    }
-  }
-}
-
-fetchAllGender()
+classBestMovieAllGender()
 
 
 
@@ -261,6 +238,7 @@ async function selectAllGender() {
       if (i >= selectElement.length) return
 
       //Ajout du genre récupéré dans la balise "option"
+      // selectElement[i] = une des option dans le select
       selectElement[i].value = data.results[j].name
       selectElement[i].textContent = data.results[j].name
       i++

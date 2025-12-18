@@ -1,4 +1,5 @@
 
+@media (max-width: 599px){}
 
 h1{
     font-size: 3.5em;
@@ -29,7 +30,7 @@ header {
     display: grid;
     grid-template-columns: 1fr 2fr; /* 2 colonnes de largeur égale */
     grid-template-rows: 50px 300px; /* 2 lignes de hauteur fixe dont la deuxième ligne est plus haute */
-    grid-gap: 10px;
+    /*grid-gap: 10px;*/
 }
 
 .box {
@@ -101,8 +102,7 @@ h2, h3 {
 
 .conteneur{
     display: grid;
-    grid-template-columns: 150px 150px;
-    flex-wrap: wrap;
+    grid-template-columns: 150px 150px 150px;
     gap: 1%;
 
 }
@@ -181,11 +181,13 @@ body{
 
 
 /* SECTION AUTRES FILMS */
+
+/*
 .container-other-movies {
     display: grid;
     grid-template-columns: 150px 150px;
 }
-
+*/
 .element-grid{
     background-color: aqua;
     /*border: 2px solid #3b2675;*/
@@ -193,13 +195,13 @@ body{
     margin: 2%;
 }
 
-.other-movies li{
+/*.other-movies li{
     border: 1px solid;
     border-radius: 30px;
     background-color: #b4bef0;
-    height: 25px;
+    /*height: 25px;
     width: 150px;
-    margin-bottom: 5px;
+    margin-bottom: 2%;
     text-align: center;
 }
 
@@ -209,17 +211,7 @@ body{
     line-height: 25px;
 }
 
-.other-movies li.expanded{
-height: 80px;
-width: 250px;      /* optionnel */
-
-}
-
-.other-movies li.expanded a{
-line-height: 80px;
-margin-bottom: 100px;
-}
-
+*/
 
 
 
