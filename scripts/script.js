@@ -241,33 +241,40 @@ selectAllGender()
 
 
 // PARTIE OUVRANT LES DETAILS DU FILM
-
-/*function openMovieModal() {
-  const modalElement = document.getElementById("movieModal");
-  const modal = new bootstrap.Modal(modalElement);
-  modal.show();
-}*/
-
-
 async function openMovieModal() {
 
   //Récupération du meilleur film
   const bestMovie = await getBestMovie()
 
-  //Requête vers l'URL du meilleur film
-  const response = await fetch(bestMovie.url); 
-  const detailMovie = await response.json();
-  console.log("Affichage des détails du film : ", detailMovie)
+  //url à concaténer
+  url = "http://localhost:8000/api/v1/titles/"
 
-  /*const modal = new bootstrap.Modal(document.getElementById("movieModal"));
-  modal.show();*/
+  //Requête vers l'URL du meilleur film
+  const response = await fetch(url+bestMovie.id)
+  const detailMovie = await response.json()
+
+  //Boucle sur tous les éléments
+  for (let dataMovie in detailMovie) {
+    console.log(dataMovie, ":", detailMovie[dataMovie])
+  }
+
+  // Crée une instance de modale Bootstrap à partir de l’élément HTML #movieModal
+  // Permet ensuite de contrôler la modale en JavaScript (show(), hide(), etc.)
+  const modal = new bootstrap.Modal(document.getElementById("movieModal"))
+
+  // Affiche (ouvre) la modale Bootstrap à l’écran
+  modal.show();
 }
 openMovieModal()
+
+
 
 // Récupération du bouton détail dans le HTML
 let boutonDetail = document.getElementById("bestMovieDetailsBtn")
 
 boutonDetail.addEventListener("click", (event) => {
-  event.preventDefault();
-  openMovieModal();
-});
+  // Empêche le comportement par défaut (ex : navigation si c’est un lien <a>)
+  event.preventDefault()
+  // Ouvre la modale contenant les informations du film
+  openMovieModal()
+})
