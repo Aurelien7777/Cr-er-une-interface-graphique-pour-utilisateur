@@ -241,22 +241,62 @@ selectAllGender()
 
 
 // PARTIE OUVRANT LES DETAILS DU FILM
-async function openMovieModal() {
+async function openMovieModal(idMovie) {
+
+  const fields = [
+    ["genres", "Genres"],
+    ["date_published", "Date de sortie"],
+    ["rated", "Classification"],
+    ["imdb_score", "Score IMDB"],
+    ["directors", "Réalisateur"],
+    ["actors", "Acteurs"],
+    ["duration", "Durée"],
+    ["countries", "Pays"],
+    ["worldwide_gross_income", "Box-office"],
+    ["long_description", "Résumé"]
+  ]
+  
 
   //Récupération du meilleur film
   const bestMovie = await getBestMovie()
 
   //url à concaténer
-  url = "http://localhost:8000/api/v1/titles/"
+  let url = "http://localhost:8000/api/v1/titles/"
 
   //Requête vers l'URL du meilleur film
   const response = await fetch(url+bestMovie.id)
   const detailMovie = await response.json()
 
-  //Boucle sur tous les éléments
-  for (let dataMovie in detailMovie) {
-    console.log(dataMovie, ":", detailMovie[dataMovie])
+  //Récupération de la zone d'affichage de texte de la modal
+  let modalBody = document.querySelector(".modal-body")
+  console.log("Affichage de 'modalBody' : ", modalBody)
+  
+  //Création d'une ul
+  const ulModalBody = document.createElement("ul")
+
+  for (const [key, label] of fields) {
+  const value = detailMovie[key]
+
+  // ignore si vide
+  if (value === null || value === undefined || value === "") continue
+  
+  //Création de "li"
+  const liModal = document.createElement("li")
+  
+  // Vérifie si la variable value est un tableau (Array)
+  if (Array.isArray(value)) {
+    liModal.innerText = `${label} : ${value.join(", ")}`
+  } else if (key === "duration") {
+    liModal.innerText = `${label} : ${value} min`
+  } else {
+    liModal.innerText = `${label} : ${value}`
   }
+
+  //Ajout des "li" dans l'ul
+  ulModalBody.appendChild(liModal)
+  }
+
+  modalBody.appendChild(ulModalBody)
 
   // Crée une instance de modale Bootstrap à partir de l’élément HTML #movieModal
   // Permet ensuite de contrôler la modale en JavaScript (show(), hide(), etc.)
@@ -265,9 +305,6 @@ async function openMovieModal() {
   // Affiche (ouvre) la modale Bootstrap à l’écran
   modal.show();
 }
-openMovieModal()
-
-
 
 // Récupération du bouton détail dans le HTML
 let boutonDetail = document.getElementById("bestMovieDetailsBtn")
