@@ -1,3 +1,4 @@
+let bestMovieUrl = null
 
 // Fonction extrayant le meilleur film
 async function getBestMovie() {
@@ -14,6 +15,7 @@ getBestMovie()
 //Affichage de l'image du meilleur film
 async function setImageBestMovie() {
   let leMeilleurFilm = await getBestMovie() 
+  bestMovieUrl = leMeilleurFilm.url
 
   // Récupération de l'URL du meilleur film
   let urlBestMovie = leMeilleurFilm.url
@@ -54,7 +56,7 @@ async function setResumeBestMovie() {
   let requestUrl = await fetch(urlBestMovie)
   let responseUrl = await requestUrl.json()
   // Sélection du résumé dans le HTML
-  let resumeDivBestMovie = document.querySelector(".box.resume-movie")
+  let resumeDivBestMovie = document.querySelector(".resume-movie")
   //Modification du resumé dans le HTML
   resumeDivBestMovie.innerText = responseUrl.long_description
 }
@@ -167,26 +169,27 @@ async function classBestMovieAllGender(genre) {
   const data = await request.json()
 
   // Récupération du conteneur d'affichage
-  const container = document.querySelector(".all-gender")
-  console.log("Affichage de l'UL : ",container)
+  const container = document.querySelector(".all-gender-grid")
+  console.log("Affichage de la div : ",container)
   container.innerHTML = "" // reset
 
   // Création de la ul
   const ul = document.createElement("ul")
-  ul.classList.add("conteneur")
+  ul.classList.add("row", "g-1", "list-unstyled", "p-0", "m-0")
 
   // Boucle de création des 6 li + img
   for (let i = 0; i < data.results.length && i < 6; i++) {
     // Création des "li"
     const li = document.createElement("li")
-    li.classList.add("box")
+    li.classList.add("col-6", "col-md-3", "col-lg-2")
     
 
     // Création des images avec leurs attributs
     const img = document.createElement("img")
     img.src = data.results[i].image_url;
     img.alt = `Affiche du film ${data.results[i].title}`
-    img.classList.add("element")
+
+    img.classList.add("img-fluid", "rounded")
     //Ajout des images dans les "li" et des "li" dans "ul"
     li.appendChild(img)
     ul.appendChild(li)
@@ -195,8 +198,6 @@ async function classBestMovieAllGender(genre) {
   // Ajout de l'ul dans le conteneur
   container.appendChild(ul)
 }
-
-classBestMovieAllGender()
 
 
 
@@ -237,3 +238,36 @@ async function selectAllGender() {
 
 selectAllGender()
 
+
+
+// PARTIE OUVRANT LES DETAILS DU FILM
+
+/*function openMovieModal() {
+  const modalElement = document.getElementById("movieModal");
+  const modal = new bootstrap.Modal(modalElement);
+  modal.show();
+}*/
+
+
+async function openMovieModal() {
+
+  //Récupération du meilleur film
+  const bestMovie = await getBestMovie()
+
+  //Requête vers l'URL du meilleur film
+  const response = await fetch(bestMovie.url); 
+  const detailMovie = await response.json();
+  console.log("Affichage des détails du film : ", detailMovie)
+
+  /*const modal = new bootstrap.Modal(document.getElementById("movieModal"));
+  modal.show();*/
+}
+openMovieModal()
+
+// Récupération du bouton détail dans le HTML
+let boutonDetail = document.getElementById("bestMovieDetailsBtn")
+
+boutonDetail.addEventListener("click", (event) => {
+  event.preventDefault();
+  openMovieModal();
+});
