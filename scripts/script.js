@@ -1,5 +1,3 @@
-let bestMovieUrl = null
-
 // Fonction extrayant le meilleur film
 async function getBestMovie() {
   const reponse = await fetch("http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=1")
@@ -29,7 +27,6 @@ async function setImageBestMovie() {
 
   //Modification de l'URL de l'image dans le HTML
   imageDivBestMovie.src = responseUrl.image_url
-  //console.log("Réponse à la requête sur l'image : ",responseUrl.image_url)
   imageDivBestMovie.alt = `Image du film ${leMeilleurFilm.title}`
 
 }
@@ -81,25 +78,31 @@ async function selectOtherBestMovies(){
   const otherBestMovies = await getOtherBestMovies()
 
   // Sélection de la classe contenant les films les mieux notés
-  let divBestImdbMovies = document.querySelector(".best-imdb-movies ol")
+  let divBestImdbMovies = document.querySelector(".best-imdb-movies")
+
+  //Création de la "ol", ajout de la classe et ajout de la "ol" dans la div
+  let ol = document.createElement("ol")
+  ol.classList.add("row", "g-1", "list-unstyled", "p-0", "m-0")
+  divBestImdbMovies.appendChild(ol)
+
 
   //Initilisation de la variable "i" pour l'itération de la boucle
-  let i = 0
-  for (let li of divBestImdbMovies.children){
+  for (let i = 0; i <  otherBestMovies.results.length; i ++){
+
+    //Création de "li", ajout de la classe et ajout de la "li" à la "ol"
+    li = document.createElement("li")
+    ol.appendChild(li)
+    li.classList.add("col-6", "col-md-3", "col-lg-2")
     
     //Création d'une balise "img" et ajout dans le "li"
     let baliseImageMovie = document.createElement("img")
     //Créatjkn d'une balise "img"
     baliseImageMovie.classList.add("img-fluid", "rounded")
-    //baliseImageMovie.classList.add("w-100")
-
 
     //Ajout de l'url de l'API à l'image
     baliseImageMovie.src = otherBestMovies.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImageMovie)
-
-    i++
   }
 }
 selectOtherBestMovies()
@@ -116,12 +119,21 @@ async function classBestMovieAction() {
   const requestBestAction = await fetch(urlBestMovieAction)
   const dataBestAction = await requestBestAction.json()
 
-  let divBestActionMovies = document.querySelector(".action ol")
+  let divBestActionMovies = document.querySelector(".action")
 
-  let i = 0
+  //Création de la "ol", ajout de la classe et ajout de la "ol" dans la div
+  let ol = document.createElement("ol")
+  ol.classList.add("row", "g-1", "list-unstyled", "p-0", "m-0")
+  divBestActionMovies.appendChild(ol)
 
-  for (let li of divBestActionMovies.children){
-    //Créatjkn d'une balise "img"
+  for (let i = 0; i < dataBestAction.results.length; i++){
+    
+    //Création de "li", ajout de la classe et ajout de la "li" à la "ol"
+    li = document.createElement("li")
+    ol.appendChild(li)
+    li.classList.add("col-6", "col-md-3", "col-lg-2")
+
+    //Création d'une balise "img"
     let baliseImg = document.createElement("img")
     // Ajout de la classe BOOSTRAP à l'image
     baliseImg.classList.add("img-fluid", "rounded")
@@ -130,10 +142,10 @@ async function classBestMovieAction() {
     baliseImg.src = dataBestAction.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImg)
-    i++
   }
 }
 classBestMovieAction()
+
 
 // Récupérer les meilleurs films de guerre
 async function classBestMovieWar() {
@@ -142,21 +154,34 @@ async function classBestMovieWar() {
   const requestBestWar = await fetch(urlBestMovieWar)
   const dataBestWar = await requestBestWar.json()
 
-  let divBestWarMovies = document.querySelector(".war ul")
+  let divBestWarMovies = document.querySelector(".war")
 
-  let i = 0
+  //Création de la "ol", ajout de la classe et ajout de la "ol" dans la div
+  let ol = document.createElement("ol")
+  ol.classList.add("row", "g-1", "list-unstyled", "p-0", "m-0")
+  divBestWarMovies.appendChild(ol)
 
-  for (let li of divBestWarMovies.children){
-    //Créatjkn d'une balise "img"
+  for (let i = 0; i < dataBestWar.results.length; i++){
+
+    //Création de "li", ajout de la classe et ajout de la "li" à la "ol"
+    li = document.createElement("li")
+    ol.appendChild(li)
+    li.classList.add("col-6", "col-md-3", "col-lg-2")
+
+    //Création d'une balise "img"
     let baliseImg = document.createElement("img")
     // Ajout de la classe BOOSTRAP à l'image
     baliseImg.classList.add("img-fluid", "rounded")
+
+    //Ajout du "addEventListener" à l'image
+    baliseImg.addEventListener("click", () => {
+      //openMovieModal(dataBestWar.results[i].id)
+    })
 
     //Ajout de l'url de l'API à l'image
     baliseImg.src = dataBestWar.results[i].image_url
     //Ajout de la balise "img" à la "li"
     li.appendChild(baliseImg)
-    i++
   }
 }
 classBestMovieWar()
@@ -170,7 +195,7 @@ async function classBestMovieAllGender(genre) {
 
   // Récupération du conteneur d'affichage
   const container = document.querySelector(".all-gender-grid")
-  console.log("Affichage de la div : ",container)
+  //console.log("Affichage de la div : ",container)
   container.innerHTML = "" // reset
 
   // Création de la ul
@@ -206,6 +231,11 @@ async function selectAllGender() {
   // Récupération de la balise "select"
   let selectElement = document.getElementById("genre")
 
+  let option = document.createElement("option")
+  option.value = "choix"
+  option.textContent = "Votre choix"
+  selectElement.appendChild(option)
+
   //Initialisation de "i" servant à itérer sur les différent "li"
   let i = 0
 
@@ -215,23 +245,22 @@ async function selectAllGender() {
     const response = await fetch(url)
     const data = await response.json()
 
-    //Boucle pour écrire les données
+    //Boucle pour écrire les données par page
     for (let j = 0; j < data.results.length; j++) {
       if (i >= selectElement.length) return
 
+      //Création de la balise "options"
+      let option = document.createElement("option")
       //Ajout du genre récupéré dans la balise "option"
-      // selectElement[i] = une des option dans le select
-      selectElement[i].value = data.results[j].name
-      selectElement[i].textContent = data.results[j].name
+      option.value = data.results[j].name
+      option.textContent = data.results[j].name
+      selectElement.appendChild(option)
       i++
     }
   }
-  // Ajout de "addEventListener" dans la balise "option"
+  // Ajout de "addEventListener" dans la balise "option" pour afficher les films de la catégorie cliquée
   selectElement.addEventListener("change", () => {
     const genreChoisi = selectElement.value
-    console.log("Affichage du genre cliqué : ", genreChoisi)
-
-    // Affichage des
     classBestMovieAllGender(genreChoisi)
   })
 }
@@ -241,8 +270,11 @@ selectAllGender()
 
 
 // PARTIE OUVRANT LES DETAILS DU FILM
-async function openMovieModal(idMovie) {
-
+async function openMovieModal() {
+  // Tableau de configuration des champs à afficher dans la modale
+  // Chaque sous-tableau contient :
+  // [0] : clé correspondant à une propriété de l’objet detailMovie (clé API)
+  // [1] : libellé lisible à afficher dans l’interface utilisateur
   const fields = [
     ["genres", "Genres"],
     ["date_published", "Date de sortie"],
@@ -269,11 +301,15 @@ async function openMovieModal(idMovie) {
 
   //Récupération de la zone d'affichage de texte de la modal
   let modalBody = document.querySelector(".modal-body")
-  console.log("Affichage de 'modalBody' : ", modalBody)
+  modalBody.innerHTML = "" // reset
+  //console.log("Affichage de 'modalBody' : ", modalBody)
   
   //Création d'une ul
   const ulModalBody = document.createElement("ul")
 
+  // Boucle sur le tableau `fields` contenant des paires [clé, libellé]
+  // key : nom de la propriété à lire dans l’objet detailMovie (ex : "genres", "date_published")
+  // label : texte lisible à afficher pour cette propriété (ex : "Genres", "Date de sortie")
   for (const [key, label] of fields) {
   const value = detailMovie[key]
 
@@ -308,10 +344,25 @@ async function openMovieModal(idMovie) {
 
 // Récupération du bouton détail dans le HTML
 let boutonDetail = document.getElementById("bestMovieDetailsBtn")
-
 boutonDetail.addEventListener("click", (event) => {
   // Empêche le comportement par défaut (ex : navigation si c’est un lien <a>)
   event.preventDefault()
   // Ouvre la modale contenant les informations du film
   openMovieModal()
 })
+
+/*
+async function initPage() {
+  await setImageBestMovie()
+  await setTitleBestMovie()
+  await setResumeBestMovie()
+  await selectOtherBestMovies()
+  await classBestMovieAction()
+  await classBestMovieWar()
+  await selectAllGender()
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initPage()
+})
+*/
