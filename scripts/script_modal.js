@@ -5,8 +5,23 @@ async function openMovieModal(idMovie) {
     const response = await fetch(url)
     const detailMovie = await response.json()
 
-    const modalBody = document.querySelector(".modal-body")
-    modalBody.innerHTML = "" // reset
+    // ====== JUSTE APRÈS CETTE LIGNE ======
+    const modalImg = document.getElementById("movieModalImg")
+    modalImg.src = detailMovie.image_url
+    modalImg.alt = `Affiche du film ${detailMovie.title}`
+    modalImg.classList.add("rounded", "movie-poster")
+
+    modalImg.onerror = () => {
+        modalImg.onerror = null
+        modalImg.src = "images/image-non-disponible.png"
+    }
+
+    /*const modalBody = document.querySelector(".modal-body")
+    modalBody.innerHTML = "" // reset */
+
+    const modalContent = document.getElementById("movieModalContent")
+    modalContent.innerHTML = ""   // on vide seulement le texte
+
 
     const fields = [
         ["genres", "Genres"],
@@ -40,7 +55,7 @@ async function openMovieModal(idMovie) {
         ul.appendChild(li)
     }
 
-    modalBody.appendChild(ul)
+    modalContent.appendChild(ul)
     // (optionnel mais logique) : titre de la modale
     document.getElementById("movieModalTitle").textContent = detailMovie.title || "Détails du film"
 

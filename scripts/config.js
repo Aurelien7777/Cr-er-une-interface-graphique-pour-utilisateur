@@ -1,18 +1,24 @@
 async function initPage() {
-    await getBestMovie()
+    //Appel des différentes fonctions
+    const bestMovie = await getBestMovie()
     await setImageBestMovie()
     await setTitleBestMovie()
     await setResumeBestMovie()
-    //await selectOtherBestMovies()
     await selectAllGender()
+
+      // ===== FILMS LES MIEUX NOTÉS (SANS DOUBLON) =====
+    await loadSection(
+        ".best-imdb-movies",
+        "http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=7",
+        bestMovie.id
+    )
+
     // Liste des sections de films à afficher sur la page.
-    // Chaque élément du tableau représente UNE section.
+    // Chaque élément du tableau représente une section.
     const sections = [
         
-        // - container : sélecteur CSS du conteneur HTML où afficher les films
-        // - url : endpoint de l’API permettant de récupérer les films correspondants
-        // Section des films les mieux notés toutes catégories confondues
-        {container: ".best-imdb-movies", url: "http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=6"},
+        // container = sélecteur CSS de la balise HTML où afficher les films
+        // url = endpoint de l’API permettant de récupérer les films correspondants
 
         // Section des films les mieux notés du genre ACTION
         { container: ".action", url: "http://localhost:8000/api/v1/titles/?genre=action&sort_by=-imdb_score&page_size=6"},
@@ -22,7 +28,7 @@ async function initPage() {
     ]
 
     // Parcourt la liste des sections définies dans le tableau "sections".
-    // À chaque itération, "section" représente UN objet de configuration
+    // À chaque itération, "section" représente un objet de configuration
     // contenant les informations nécessaires pour afficher une section.
     for (const section of sections) {
 

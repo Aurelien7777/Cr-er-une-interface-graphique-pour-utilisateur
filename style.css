@@ -77,9 +77,14 @@ h2, h3 {
 }
 
 .best-action-movies{
-
 }
 
+.movie-poster {
+    width: 182px;
+    height: 268px;
+    object-fit: cover;
+    display: block;
+}
 
 
 
@@ -109,24 +114,11 @@ a:focus{
 
 
 
-/* SECTION PARAGRAPHES */
-
-/*li { 
-    color: #4f2675cb;
-    font-weight: bold;
-    font-family:"Manrope", sans-serif;
-}*/
-
-
-
 /* SECTION FORMULAIRE */
 
 .formulaire{
     font-family:"Manrope", sans-serif;
 }
-
-
-/* SECTION AUTRES FILMS */
 
 
 /* SECTION FOOTER */
