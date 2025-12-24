@@ -8,9 +8,9 @@ async function initPage() {
 
       // ===== FILMS LES MIEUX NOTÉS (SANS DOUBLON) =====
     await loadSection(
-        ".best-imdb-movies",
-        "http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=7",
-        bestMovie.id
+        ".best-imdb-movies", //container = la partie où sera affiché les éléments
+        "http://localhost:8000/api/v1/titles/?sort_by=-imdb_score&page_size=7", //endpoint
+        bestMovie.id // le meilleur film à ne pas afficher
     )
 
     // Liste des sections de films à afficher sur la page.

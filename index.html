@@ -8,147 +8,179 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
+
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Honk:MORF@15&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=DynaPuff:wght@400..700&display=swap"
+        rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
     <script src="scripts/script.js" defer></script>
     <script src="scripts/script_modal.js" defer></script>
     <script src="scripts/script_best_category.js" defer></script>
-    <script src="scripts/script_all_gender.js"defer></script>
-    <script src="scripts/config.js"defer ></script>
+    <script src="scripts/script_all_gender.js" defer></script>
+    <script src="scripts/config.js" defer></script>
     <script src="scripts/main.js" defer></script>
 
 </head>
 
 <body>
-    <header>
-        <h1>
-            JUSTSTREAMIT
-        </h1>
-    </header>
+    <div>
+        <header>
+            <h1>
+                JUSTSTREAMIT
+            </h1>
+        </header>
 
-    <main>
-        <section>
-            <h2> MEILLEUR FILM</h2>
-            <div class="best_movie container my-1">
-                <div class="card bg-secondary">
-                    <div class="card-body">
-                        <div class="name-film mb-3">Movie name</div>
-                        <div class="row g-2 align-items-start">
+        <main>
+            <section>
+                <h2> MEILLEUR FILM</h2>
+                <div class="best_movie container my-1">
+                    <div class="card bg-secondary best-movie-card">
+                        <div class="card-body">
+                            <div class="name-film mb-3">Movie name</div>
+                            <div class="row g-2 align-items-start">
 
-                            <!-- Colonne image + bouton -->
-                            <div class="col-12 col-md-4">
-                                <div class="image-movie">
-                                    <a href="#">
-                                        <img class="img-fluid rounded w-100" src="" alt="Image du meilleur film">
-                                    </a>
+                                <!-- Colonne image + bouton -->
+                                <div class="col-12 col-md-4">
+                                    <div class="image-movie">
+                                        <a href="#">
+                                            <img class="img-fluid rounded w-100" src="" alt="Image du meilleur film">
+                                        </a>
+                                    </div>
+
+                                    <div class="mt-2 text-center">
+                                        <a href="#" class="btn btn-primary btn-sm detail-movie"
+                                            id="bestMovieDetailsBtn">Détails</a>
+                                    </div>
                                 </div>
 
-                                <div class="mt-2 text-center">
-                                    <a href="#" class="btn btn-primary btn-sm detail-movie"
-                                        id="bestMovieDetailsBtn">Détails</a>
+                                <!-- Colonne résumé -->
+                                <div class="col-12 col-md-8">
+                                    <div class="resume-movie">Movie resume</div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                            <!-- Colonne résumé -->
+
+            <section>
+                <h2> LES MEILLEURES NOTES </h2>
+                <div class="best-imdb-movies"></div>
+            </section>
+
+            <section>
+                <h3> ACTION</h3>
+                <div class="action"></div>
+            </section>
+
+            <section>
+                <h3> WAR </h3>
+                <div class="war"></div>
+            </section>
+
+
+            <section>
+                <h3> AUTRES </h3>
+
+                <section class="formulaire">
+                    <form method="get" action="">
+                        <label for="genre"> Quel genre recherchez-vous?</label><br>
+                        <select name="genre" id="genre">
+                        </select>
+                    </form>
+                </section>
+
+                <div class="all-gender-grid"></div>
+            </section>
+        </main>
+
+        <footer> </footer>
+
+        <!-- Modale Bootstrap :
+        - class="modal" : composant "fenêtre" Bootstrap
+        - class="fade"  : ajoute l’animation de transition (apparition/disparition)
+        - id="movieModal" : identifiant utilisé pour la cibler 
+        - tabindex="-1" : évite l’accès au focus au clavier tant qu’elle est fermée
+        - aria-hidden="true" : cachée aux lecteurs d’écran tant qu’elle est fermée -->
+        <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
+
+            <!-- Conteneur de la modale Bootstrap :
+            - class="modal-dialog" : structure et positionne la fenêtre de la modale
+            - class="modal-lg" : définit une modale de grande taille
+            - class="modal-dialog-centered" : centre la modale verticalement dans l’écran
+            - class="modal-dialog-scrollable" : active le scroll interne si le contenu dépasse la hauteur -->
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+                <!-- Contenu principal de la modale :
+                - class="modal-content" : zone qui contient l’en-tête, le corps et le pied de la modale -->
+                <div class="modal-content">
+
+                    <!-- En-tête de la modale :
+                    - class="modal-header" : zone supérieure contenant le titre et le bouton de fermeture -->
+                    <div class="modal-header">
+
+                        <!-- Titre de la modale :
+                        - class="modal-title" : style et rôle du titre dans l’en-tête de la modale
+                        - id="movieModalTitle" : permet de modifier dynamiquement le titre en JavaScript -->
+                        <h5 class="modal-title" id="movieModalTitle">Détails du film</h5>
+
+                        <!-- Bouton de fermeture de la modale :
+                        - class="btn-close" : bouton de fermeture Bootstrap (icône "X")
+                        - data-bs-dismiss="modal" : ferme automatiquement la modale au clic
+                        - aria-label="Fermer" : texte accessible pour les lecteurs d’écran -->
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                    </div>
+
+                    <!-- Corps de la modale :
+                    - class="modal-body" : zone principale contenant le contenu (texte, images, etc.)
+                    - <p>Chargement…</p> : contenu temporaire affiché avant l’injection dynamique des données -->
+                    <div class="modal-body">
+                        <div class="row g-3">
+
+                            <!-- Colonne image -->
+                            <div class="col-12 col-md-4">
+                                <img id="movieModalImg" class="img-fluid rounded" src="" alt="">
+                            </div>
+
+                            <!-- Colonne infos -->
                             <div class="col-12 col-md-8">
-                                <div class="resume-movie">Movie resume</div>
+                                <div id="movieModalContent"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
 
 
-        <section>
-            <h2> LES MIEUX NOTÉS </h2>
-            <div class="best-imdb-movies"></div>
-        </section>
-
-        <section>
-            <h3> ACTION</h3>
-            <div class="action"></div>
-        </section>
-
-        <section>
-            <h3> WAR </h3>
-            <div class="war"></div>
-        </section>
-
-
-        <section>
-            <h3> AUTRES </h3>
-
-            <section class="formulaire">
-                <form method="get" action="">
-                    <label for="genre"> Quel genre recherchez-vous?</label><br>
-                    <select name="genre" id="genre">
-                    </select>
-                </form>
-            </section>
-
-            <div class="all-gender-grid"></div>
-        </section>
-    </main>
-
-    <footer>
-        <a href=>Haut de page</a>
-    </footer>
-
-    <!-- Modale Bootstrap :
-    - class="modal" : composant "fenêtre" Bootstrap
-    - class="fade"  : ajoute l’animation de transition (apparition/disparition)
-    - id="movieModal" : identifiant utilisé pour la cibler 
-    - tabindex="-1" : évite l’accès au focus au clavier tant qu’elle est fermée
-    - aria-hidden="true" : cachée aux lecteurs d’écran tant qu’elle est fermée -->
-    <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
-
-        <!-- Conteneur de la modale Bootstrap :
-        - class="modal-dialog" : structure et positionne la fenêtre de la modale
-        - class="modal-lg" : définit une modale de grande taille
-        - class="modal-dialog-centered" : centre la modale verticalement dans l’écran
-        - class="modal-dialog-scrollable" : active le scroll interne si le contenu dépasse la hauteur -->
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-
-            <!-- Contenu principal de la modale :
-            - class="modal-content" : zone qui contient l’en-tête, le corps et le pied de la modale -->
-            <div class="modal-content">
-
-                <!-- En-tête de la modale :
-                - class="modal-header" : zone supérieure contenant le titre et le bouton de fermeture -->
-                <div class="modal-header">
-
-                    <!-- Titre de la modale :
-                    - class="modal-title" : style et rôle du titre dans l’en-tête de la modale
-                    - id="movieModalTitle" : permet de modifier dynamiquement le titre en JavaScript -->
-                    <h5 class="modal-title" id="movieModalTitle">Détails du film</h5>
-                    
-                    <!-- Bouton de fermeture de la modale :
-                    - class="btn-close" : bouton de fermeture Bootstrap (icône "X")
-                    - data-bs-dismiss="modal" : ferme automatiquement la modale au clic
-                    - aria-label="Fermer" : texte accessible pour les lecteurs d’écran -->
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                </div>
-
-                <!-- Corps de la modale :
-                - class="modal-body" : zone principale contenant le contenu (texte, images, etc.)
-                - <p>Chargement…</p> : contenu temporaire affiché avant l’injection dynamique des données -->
-                <div class="modal-body">
-                    <img id="movieModalImg" class="img-fluid rounded mb-3" src="" alt="">
-                    <div id="movieModalContent"></div>
-                </div>
-            </div>
+            <!-- Bootstrap JS bundle -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+                crossorigin="anonymous"></script>
         </div>
-    </div>
-
-
-    <!-- Bootstrap JS bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
 </body>
 
 </html>

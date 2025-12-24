@@ -1,83 +1,157 @@
+:root {
+    --color-primary: #333639;
+}
 
 
-body{
-    background: linear-gradient(#757F9A, #D7DDE8);
+body {
+    background-color: #252121;
     background-attachment: fixed;
 }
 
-h1{
-    font-size: 3.5em;
-    vertical-align: middle;
-    text-align: center;
-    background-color: aliceblue;
-    color: #A5B4FC;
-    font-family: 'Montserrat', sans-serif;
-    border: 2px solid;
-    border-radius: 30px;
-    box-shadow: 4px 4px 0px #A5B4FC;
-    Text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
-    padding: 3%;
+.page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    /* centre horizontalement */
+    padding: 0 1rem;
+    /* espace sur mobile */
 }
 
+
 header {
-    margin-bottom: 10%;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 32px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+h1 {
+    font-size: 5.5em;
+    vertical-align: middle;
+    text-align: center;
+    color: var(--color-primary);
+    font-family: "Honk", system-ui;
+    border-radius: 30px;
+    padding: 1%;
+    width: 800px;
 }
 
 
 /* SECTION MEILLEUR FILM */
-
 .best_movie {
-    /*border: 5px solid #b4bef0;*/
     border-radius: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.best-movie-card {
+    background-color: #333639 !important;
+    color: #ffffff;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.best-movie-card .name-film {
+    background: none;
+    /* enlève le fond bleu actuel */
+    color: #ffffff;
+    font-size: 4.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.75rem;
+    font-family: "Honk", system-ui;
+    padding: 0;
+    /* enlève le padding qui peut gêner */
 }
 
 
+.best-movie-card .resume-movie {
+    background: none;
+    /* enlève le fond gris actuel */
+    color: rgba(255, 255, 255, 0.85);
+    /*font-family: "BBH Bogle", sans-serif;*/
+    font-family: "DM Serif Text", serif;
+    font-size: 2rem;
+    line-height: 1.5;
+    padding: 0;
+}
+
+.best-movie-card .detail-movie {
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+}
+
+
+
+.card.bg-secondary {
+    background-color: #4a5158 !important;
+}
+
+/*
 .name-film {
-    background-color: #7094a5;
-    font-family: "Manrope", sans-serif;
+    background-color: #e2ebe9;
+    font-family: "BBH Bogle", sans-serif;
+    font-weight: 400;
     font-weight: bold;
     font-size: xx-large;
     text-align: center;
 }
 
-.image-movie{
+.image-movie {
     font-family: "Manrope", sans-serif;
     font-weight: bold;
-    padding: 8%;
+    padding: 0%;
+}
+
+.image-movie img {
+    object-fit: cover;
 }
 
 .resume-movie {
-    /*overflow: scroll;*/
-    background-color:#757F9A;
+    background-color: #e2ebe9;
     font-size: large;
-    font-family: Helvetica;
+    font-family: "BBH Bogle", sans-serif;
 }
 
 .detail-movie {
     /*background-color: #b4bef0;
-    border-radius: 5px;*/
+    border-radius: 5px;
 }
 
-
+*/
 
 /* SECTION MEILLEURE CATEGORIE */
 
-h2, h3 { 
-    font-weight: bold;
+/* Titres de sections principales */
+h2 {
+    /*font-family: "BBH Bogle", sans-serif;*/
+    font-family: "Climate Crisis", sans-serif;
+    font-size: 1.8rem;
+    background-color: aliceblue;
+    color: var(--color-primary);
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px 20px 20px 10px;
+}
+
+/* Titres de sous-sections / catégories */
+
+h3 {
     font-size: 1.8em;
     vertical-align: middle;
     background-color: aliceblue;
-    color: #4f2675b6;
-    box-shadow: 3px 3px 0px #3b2675;;
-    font-family: 'Montserrat', sans-serif;
-    border: 1px solid;
-    border-radius: 10px 20px 20px 10px; 
-    Text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+    color: var(--color-primary);
+    box-shadow: 3px 3px 0px #3b2675;
+    /*font-family: "BBH Bogle", sans-serif;*/
+    font-family: "Climate Crisis", sans-serif;
+    border-radius: 10px 20px 20px 10px;
     padding: 10px;
 }
 
-.best-action-movies{
-}
+.best-action-movies {}
 
 .movie-poster {
     width: 182px;
@@ -106,18 +180,15 @@ a:active {
 }
 
 /*La pseudo-classe  :focus  modifie l'apparence d'un élément sélectionné via la touche "tab".*/
-a:focus{
+a:focus {
     background-color: rgb(37, 16, 95);
     color: white;
 }
 
 
-
-
 /* SECTION FORMULAIRE */
-
-.formulaire{
-    font-family:"Manrope", sans-serif;
+.formulaire {
+    font-family: "Manrope", sans-serif;
 }
 
 
@@ -127,48 +198,102 @@ footer {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-.container-other-movies {
-    display: grid;
-    grid-template-columns: 150px 150px;
-}
-*/
-
-/*.other-movies li{
-    border: 1px solid;
-    border-radius: 30px;
-    background-color: #b4bef0;
-    /*height: 25px;
-    width: 150px;
-    margin-bottom: 2%;
-    text-align: center;
+/* Mise en page globale plus propre */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
 }
 
-.other-movies li a{
-    display: block;
-    height: 100%;
-    line-height: 25px;
+/* Espacement régulier entre sections */
+main>section {
+    margin-bottom: 24px;
 }
 
-*/
+
+
+
+/* ===== MODALE FILM ===== */
+#movieModal .modal-content {
+    background-color: #4a5158;
+    color: #ffffff;
+    font-family: "Manrope", sans-serif;
+    border-radius: 12px;
+}
+
+/* Titre de la modale */
+#movieModal .modal-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-weight: bold;
+}
+
+/* Corps de la modale */
+#movieModal .modal-body {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+/* Liste des infos */
+#movieModal ul {
+    padding-left: 1rem;
+}
+
+#movieModal li {
+    margin-bottom: 0.4rem;
+}
+
+/* Header */
+#movieModal .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Bouton fermer */
+#movieModal .btn-close {
+    filter: invert(1);
+}
+
+
+
+
+
+
+/* ===== SECTION AUTRES / SELECT GENRE ===== */
+
+.formulaire {
+    margin: 1.5rem 0;
+    font-family: "BBH Bogle", sans-serif;
+}
+
+/* Label */
+.formulaire label {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    display: inline-block;
+}
+
+/* Select */
+#genre {
+    width: 100%;
+    max-width: 320px;
+
+    background-color: #333639;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+
+    padding: 0.45rem 0.75rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/*La pseudo-classe  :focus  modifie l'apparence d'un élément sélectionné via la touche "tab".*/
+#genre:focus {
+    outline: none;
+    border-color: #6f6cff;
+    /* léger accent */
+    box-shadow: 0 0 0 2px rgba(111, 108, 255, 0.35);
+}
