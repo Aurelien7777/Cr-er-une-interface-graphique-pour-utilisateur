@@ -28,14 +28,30 @@ header {
 
 
 h1 {
-    font-size: 5.5em;
-    vertical-align: middle;
+    font-size: 3.5rem;
     text-align: center;
     color: var(--color-primary);
     font-family: "Honk", system-ui;
     border-radius: 30px;
     padding: 1%;
-    width: 800px;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    white-space: normal;
+}
+
+/* Tablette */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 4rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    h1 {
+        font-size: 5.5rem;
+    }
 }
 
 

@@ -55,6 +55,7 @@ async function classDisplayBestMovie(containerSelector, movies) {
 
         // Si l'image ne charge pas, on affiche l'image par défaut
         img.onerror = () => {
+            img.onerror = null
             img.src = "images/image-non-disponible.png"
         }
 
