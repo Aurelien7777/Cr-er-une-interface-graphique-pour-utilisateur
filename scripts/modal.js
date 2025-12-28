@@ -5,12 +5,13 @@ async function openMovieModal(idMovie) {
     const response = await fetch(url)
     const detailMovie = await response.json()
 
-    // ====== JUSTE APRÈS CETTE LIGNE ======
+    //Récupération de l'image et ajout de classe ainsi que des éléments
     const modalImg = document.getElementById("movieModalImg")
     modalImg.src = detailMovie.image_url
     modalImg.alt = `Affiche du film ${detailMovie.title}`
     modalImg.classList.add("rounded", "movie-poster")
 
+    //En cas de non réponse de l'URL de l'image
     modalImg.onerror = () => {
         modalImg.onerror = null
         modalImg.src = "images/image-non-disponible.png"
@@ -19,10 +20,11 @@ async function openMovieModal(idMovie) {
     /*const modalBody = document.querySelector(".modal-body")
     modalBody.innerHTML = "" // reset */
 
+    //Récupération de la div qui contiendra le contenu
     const modalContent = document.getElementById("movieModalContent")
     modalContent.innerHTML = ""   // on vide seulement le texte
 
-
+    // Création d'un tableau qui sera utilisé dans la boucle pour remplir la modale
     const fields = [
         ["genres", "Genres"],
         ["date_published", "Date de sortie"],
@@ -35,15 +37,19 @@ async function openMovieModal(idMovie) {
         ["worldwide_gross_income", "Box-office"],
         ["long_description", "Résumé"]
     ]
-
+    //Création d'un "ul"
     const ul = document.createElement("ul")
 
+    //Boucle sur les valeurs du tableau
     for (const [key, label] of fields) {
+        //On récupère le contenu de la clé qu'on assigne à la variable value
         const value = detailMovie[key]
+        //Vérification du contenu de la variable "value"
         if (value === null || value === undefined || value === "") continue
-
+        //Création d'une "li"
         const li = document.createElement("li")
 
+        //Si le contenu de value est un tableau
         if (Array.isArray(value)) {
             li.textContent = `${label} : ${value.join(", ")}`
         } else if (key === "duration") {
@@ -54,11 +60,12 @@ async function openMovieModal(idMovie) {
 
         ul.appendChild(li)
     }
-
+    //Ajout de la "ul" à la div "modalContent"
     modalContent.appendChild(ul)
-    // (optionnel mais logique) : titre de la modale
+    //Titre de la modale
     document.getElementById("movieModalTitle").textContent = detailMovie.title || "Détails du film"
 
+    
     const modal = new bootstrap.Modal(document.getElementById("movieModal"))
     modal.show()
 }

@@ -72,7 +72,6 @@ h1 {
 
 .best-movie-card .name-film {
     background: none;
-    /* enlève le fond bleu actuel */
     color: #ffffff;
     font-size: 4.3rem;
     font-weight: 700;
@@ -80,15 +79,13 @@ h1 {
     margin-bottom: 0.75rem;
     font-family: "Honk", system-ui;
     padding: 0;
-    /* enlève le padding qui peut gêner */
+
 }
 
 
 .best-movie-card .resume-movie {
     background: none;
-    /* enlève le fond gris actuel */
     color: rgba(255, 255, 255, 0.85);
-    /*font-family: "BBH Bogle", sans-serif;*/
     font-family: "DM Serif Text", serif;
     font-size: 2rem;
     line-height: 1.5;
@@ -106,38 +103,6 @@ h1 {
     background-color: #4a5158 !important;
 }
 
-/*
-.name-film {
-    background-color: #e2ebe9;
-    font-family: "BBH Bogle", sans-serif;
-    font-weight: 400;
-    font-weight: bold;
-    font-size: xx-large;
-    text-align: center;
-}
-
-.image-movie {
-    font-family: "Manrope", sans-serif;
-    font-weight: bold;
-    padding: 0%;
-}
-
-.image-movie img {
-    object-fit: cover;
-}
-
-.resume-movie {
-    background-color: #e2ebe9;
-    font-size: large;
-    font-family: "BBH Bogle", sans-serif;
-}
-
-.detail-movie {
-    /*background-color: #b4bef0;
-    border-radius: 5px;
-}
-
-*/
 
 /* SECTION MEILLEURE CATEGORIE */
 
@@ -229,7 +194,7 @@ main>section {
 
 
 
-/* ===== MODALE FILM ===== */
+/* MODALE FILM */
 #movieModal .modal-content {
     background-color: #4a5158;
     color: #ffffff;
