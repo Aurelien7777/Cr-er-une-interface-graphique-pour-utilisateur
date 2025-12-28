@@ -17,9 +17,6 @@ async function openMovieModal(idMovie) {
         modalImg.src = "images/image-non-disponible.png"
     }
 
-    /*const modalBody = document.querySelector(".modal-body")
-    modalBody.innerHTML = "" // reset */
-
     //Récupération de la div qui contiendra le contenu
     const modalContent = document.getElementById("movieModalContent")
     modalContent.innerHTML = ""   // on vide seulement le texte
@@ -65,7 +62,7 @@ async function openMovieModal(idMovie) {
     //Titre de la modale
     document.getElementById("movieModalTitle").textContent = detailMovie.title || "Détails du film"
 
-    
+
     const modal = new bootstrap.Modal(document.getElementById("movieModal"))
     modal.show()
 }
