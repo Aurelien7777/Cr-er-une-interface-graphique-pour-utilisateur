@@ -38,6 +38,8 @@ async function openMovieModal(idMovie) {
     const ul = document.createElement("ul")
 
     //Boucle sur les valeurs du tableau
+    //"Label" correspondant à la partie qu'on va afficher dans la modale
+    //"Key" est l'élément qu'on récupère de l'API et qu'on va ajouter
     for (const [key, label] of fields) {
         //On récupère le contenu de la clé qu'on assigne à la variable value
         const value = detailMovie[key]
@@ -46,7 +48,7 @@ async function openMovieModal(idMovie) {
         //Création d'une "li"
         const li = document.createElement("li")
 
-        //Si le contenu de value est un tableau
+        //Gestion de l'écriture des dates dans la modale
         if (Array.isArray(value)) {
             li.textContent = `${label} : ${value.join(", ")}`
         } else if (key === "duration") {
@@ -62,7 +64,8 @@ async function openMovieModal(idMovie) {
     //Titre de la modale
     document.getElementById("movieModalTitle").textContent = detailMovie.title || "Détails du film"
 
-
+    // Instancie une modale Bootstrap à partir de l’élément HTML identifié par "movieModal"
+    // Cette instance permet de contrôler la modale en JavaScript (show(), hide(), etc.)
     const modal = new bootstrap.Modal(document.getElementById("movieModal"))
     modal.show()
 }

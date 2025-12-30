@@ -16,12 +16,14 @@ async function fetchUrlApi(url) {
 async function classDisplayBestMovie(containerSelector, movies) {
 
     //Récupération de la div dans laquelle les données vont être écrite
-    //const divBestMovies = document.querySelector(containeur)
     const container = document.querySelector(containerSelector)
-    container.innerHTML = "" // reset
+    container.innerHTML = "" // reset des éléments présents s'il y en a 
 
     //Création de la "ol", ajout  des attributs et ajout de la "ol" à la "div"
     const ol = document.createElement("ol")
+
+    // - row           : active le système de grille Bootstrap
+    // - list-unstyled : supprime les styles par défaut de la liste
     ol.classList.add("row", "g-1", "list-unstyled", "p-0", "m-0")
     container.appendChild(ol)
 
@@ -40,15 +42,21 @@ async function classDisplayBestMovie(containerSelector, movies) {
 
         // Affichage mobile
         if (i <= 2) {
+            // Masque l’élément <li> sur mobile
             li.classList.add("d-none", "d-md-block")
         }
         //Affichage tablette
         if (i >= 4) {
+            // Gère l’affichage de l’élément <li> selon la taille d’écran
+            // - d-md-none   : masque l’élément sur tablette (>= md)
+            // - d-lg-block  : affiche l’élément sur écran large (>= lg)
             li.classList.add("d-md-none", "d-lg-block")
         }
 
         //Création d'une balise "img", ajout de la classe BOOSTRAP à l'image et ajout de l'URL de l'image
         const img = document.createElement("img")
+        // - rounded       : applique des coins arrondis (Bootstrap)
+        // - movie-poster  : classe personnalisée pour le style spécifique des affiches
         img.classList.add("rounded", "movie-poster")
         img.src = movies[i].image_url
         img.alt = `Affiche du film ${movies[i].title}`
@@ -82,15 +90,17 @@ async function loadSection(containerSelector, url, excludeMovieId = null) {
 
     // Si on veut exclure un film (ex: meilleur film), on le filtre
     if (excludeMovieId !== null) {
+        // Filtre le tableau movies en supprimant le film dont l’id correspond à excludeMovieId
         movies = movies.filter(movie => movie.id !== excludeMovieId)
     }
 
     // On garde 6 films max
+    // Limite le tableau movies aux 6 premiers éléments
+    // slice(0, 6) retourne un nouveau tableau contenant les index 0 à 5
     movies = movies.slice(0, 6)
 
 
     // Affiche les films dans le conteneur ciblé par containerSelector.
-    // data.results correspond à la liste des films (tableau d'objets film)
     classDisplayBestMovie(containerSelector, movies)
 }
 
