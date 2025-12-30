@@ -66,9 +66,9 @@ Aucun framework JavaScript ni plugin externe n’est utilisé.
 │   ├── main.js                # Point d’entrée (DOMContentLoaded)
 │   ├── config.js              # Initialisation et orchestration
 │   ├── script.js              # Gestion du meilleur film
-│   ├── script_best_category.js# Affichage des listes de films
-│   ├── script_modal.js        # Fenêtre modale
-│   └── script_all_gender.js   # Menu déroulant des catégories
+│   ├── best-category.js       # Affichage des listes de films
+│   ├── modal.js               # Fenêtre modale
+│   └── all-gender.js          # Menu déroulant des catégories
 ```
 
 ---
